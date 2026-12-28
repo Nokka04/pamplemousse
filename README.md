@@ -2,7 +2,7 @@
 
 Site d'un studio de marque fictif, spécialisé dans ce qui se mange et ce qui se boit. Projet de portfolio d'Alioune Cisse.
 
-L'interface et les animations sont adaptées d'un modèle existant. Le code a été entièrement réécrit. La marque, les projets et les clients présentés sont fictifs. Adaptation : Alioune Cisse. Images générées par IA.
+L'interface et les animations sont adaptées d'un modèle existant. Le code a été entièrement réécrit. La marque, les projets et les clients présentés sont fictifs. Images générées par IA.
 
 ## Lancer le site
 

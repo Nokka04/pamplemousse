@@ -122,7 +122,6 @@ export default function Pied() {
           Marseille, <Heure />
         </p>
         <p className="mono">
-          Adaptation :{" "}
           {PORTFOLIO_URL ? (
             <a href={PORTFOLIO_URL} target="_blank" rel="noreferrer">
               {CREDIT_NAME}
