@@ -1,0 +1,38 @@
+.arc {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--creme);
+}
+
+.photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  overflow: hidden;
+}
+
+.fusion {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--marge);
+  color: var(--blanc);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.bloc {
+  max-width: 26rem;
+}
+
+.bloc h2 {
+  margin: 2rem 0 1rem;
+}
+
+@media (max-width: 1000px) {
+  .bloc {
+    max-width: none;
+  }
+}

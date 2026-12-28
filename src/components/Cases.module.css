@@ -1,0 +1,14 @@
+.grille {
+  display: grid;
+  overflow: hidden;
+}
+
+.grille > span {
+  transform: scale(0);
+}
+
+/* Léger recouvrement, pour éviter les fentes quand le menu reste ouvert. */
+.jointes > span {
+  margin: -1px;
+  box-shadow: 0 0 0 1px var(--brun);
+}

@@ -1,0 +1,23 @@
+.boite {
+  position: relative;
+  z-index: 1;
+}
+
+.contenu {
+  overflow-x: clip;
+}
+
+@media (max-width: 1000px), (pointer: coarse) {
+  .boite {
+    height: 100svh;
+    overflow: hidden auto;
+    overscroll-behavior: none;
+  }
+}
+
+.transition {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  pointer-events: none;
+}

@@ -1,0 +1,11 @@
+.serpent {
+  position: relative;
+  padding-bottom: 14rem;
+  overflow: hidden;
+  background: var(--creme);
+}
+
+.photo {
+  width: max-content;
+  height: round(var(--taille) * min(375px, 50vw), 1px);
+}

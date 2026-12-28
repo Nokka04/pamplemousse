@@ -1,0 +1,254 @@
+.ouverture {
+  position: relative;
+  min-height: 150svh;
+  padding: 35svh var(--marge) 0;
+  color: var(--blanc);
+}
+
+.fond {
+  position: absolute;
+  inset: 0;
+}
+
+.fond::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--voile);
+}
+
+.titre,
+.colonnes,
+.invitation {
+  position: relative;
+}
+
+.titre {
+  max-width: 10ch;
+  color: var(--jaune);
+  font-size: clamp(3.5rem, 12vw, 10rem);
+}
+
+.colonnes {
+  display: grid;
+  grid-template-columns: 2.23fr 2.77fr;
+  gap: 2rem;
+}
+
+.ouverture .colonnes {
+  padding: 4rem 0 8rem;
+}
+
+.blocs {
+  display: grid;
+  gap: 4rem;
+}
+
+.recit {
+  display: grid;
+  gap: 2rem;
+  max-width: 85%;
+  /* reprend le supplément d'interligne de la dernière ligne */
+  margin-bottom: -0.02em;
+}
+
+.recit,
+.lignes {
+  font-family: "Strata", sans-serif;
+  font-size: clamp(1.2rem, 0.95rem + 1.2vw, 2.25rem);
+  letter-spacing: 0.015em;
+  -webkit-text-stroke: 0.028em currentColor;
+  paint-order: stroke fill;
+}
+
+.recit p {
+  padding-bottom: 0.02em;
+  font-size: inherit;
+  line-height: 1.15;
+}
+
+.lignes {
+  line-height: 1.05;
+}
+
+.paire {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.paire ul {
+  margin-top: 2rem;
+}
+
+.paire ul:not(.lignes) {
+  font-size: 1.15rem;
+}
+
+.details {
+  padding: clamp(6rem, 10vw, 9rem) var(--marge);
+}
+
+.clairs {
+  background: var(--creme);
+}
+
+.fonces {
+  background: var(--brun);
+  color: var(--blanc);
+}
+
+.portrait {
+  width: 75%;
+  margin-top: 4rem;
+  aspect-ratio: 3 / 4;
+  opacity: 0.9;
+}
+
+.suite {
+  grid-column: 2;
+}
+
+.paysage {
+  margin: 8rem 0 4rem;
+  aspect-ratio: 16 / 10;
+  opacity: 0.9;
+}
+
+.suivant {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: clamp(6rem, 10vw, 8rem) var(--marge) calc(clamp(6rem, 10vw, 8rem) + 3.5rem);
+  color: var(--blanc);
+}
+
+.invitation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 36rem;
+  text-align: center;
+}
+
+.invitation h2 {
+  max-width: 12ch;
+  color: var(--jaune);
+}
+
+.invitation > :first-child {
+  margin-bottom: 0.75rem;
+}
+
+.invitation > p:not(:first-child) {
+  max-width: 34ch;
+}
+
+.bouton {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 1000px) {
+  .ouverture {
+    min-height: 0;
+    padding-top: 28svh;
+  }
+
+  .ouverture .colonnes {
+    padding: 3rem 0 5rem;
+  }
+
+  .colonnes {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .blocs {
+    gap: 2.5rem;
+  }
+
+  .paire {
+    gap: 1.5rem;
+  }
+
+  .recit {
+    max-width: none;
+  }
+
+  .portrait {
+    width: 100%;
+  }
+
+  .suite {
+    grid-column: 1;
+  }
+
+  .paysage {
+    margin: 4rem 0 2.5rem;
+  }
+
+  .suivant {
+    padding-block: clamp(5rem, 12vw, 7rem) calc(clamp(5rem, 12vw, 7rem) + 4rem);
+  }
+}
+
+@media (max-width: 720px) {
+  .ouverture {
+    padding-top: 22svh;
+  }
+
+  .ouverture .colonnes {
+    padding: 2.5rem 0 4rem;
+  }
+
+  .ouverture .blocs {
+    gap: 2rem;
+  }
+
+  .paire {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .paire ul {
+    margin-top: 1.25rem;
+  }
+
+  .details {
+    padding-block: clamp(4.5rem, 12vw, 7rem);
+  }
+
+  .portrait {
+    margin-top: 3rem;
+  }
+
+  .bas {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .titre {
+    font-size: clamp(3rem, 18vw, 4.5rem);
+  }
+
+  .recit,
+  .lignes {
+    font-size: clamp(1.15rem, 4.2vw, 1.5rem);
+  }
+
+  .suivant {
+    padding-block: 5rem 9.5rem;
+  }
+
+  .invitation {
+    gap: 1rem;
+  }
+
+  .invitation > :first-child {
+    margin-bottom: 1rem;
+  }
+}

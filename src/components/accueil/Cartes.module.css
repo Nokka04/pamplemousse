@@ -1,0 +1,77 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: clamp(6rem, 10vw, 8rem) var(--marge);
+  overflow: hidden;
+  background: var(--brun);
+  color: var(--blanc);
+}
+
+.section h2 {
+  margin: 2rem 0 5rem;
+}
+
+.rangee {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 22rem;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 3 / 4.5;
+  border: 0.75rem solid transparent;
+  transform: rotate(var(--angle));
+}
+
+.carte + .carte {
+  margin-left: -2.5rem;
+}
+
+.carte img {
+  flex: 1;
+  min-height: 0;
+}
+
+.texte {
+  display: grid;
+  gap: 0.5rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+@media (max-width: 1000px) {
+  .section {
+    padding-block: clamp(7rem, 18vw, 10rem);
+  }
+
+  .section h2 {
+    margin-bottom: 3.5rem;
+  }
+
+  .rangee {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .carte {
+    flex: none;
+    width: 100%;
+    max-width: 22rem;
+    transform: none;
+  }
+
+  .carte + .carte {
+    margin-left: 0;
+  }
+}

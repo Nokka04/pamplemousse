@@ -1,0 +1,9 @@
+.sousTitre {
+  position: relative;
+  width: fit-content;
+}
+
+.mot {
+  position: relative;
+  display: block;
+}

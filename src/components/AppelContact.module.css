@@ -1,0 +1,141 @@
+.appel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(3rem, 5vw, 4.5rem);
+  min-height: 100svh;
+  padding: clamp(6rem, 10vw, 8rem) var(--marge);
+  background: var(--jaune);
+}
+
+.photos {
+  position: relative;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 100%;
+  max-width: 40rem;
+  aspect-ratio: 1 / 1.05;
+}
+
+.polaroid {
+  padding: 0.75rem 0.75rem 2.5rem;
+  background: var(--blanc);
+  box-shadow: 0 1rem 2.5rem rgb(43 21 18 / 0.14);
+}
+
+.polaroid img {
+  height: auto;
+  aspect-ratio: 3 / 4;
+}
+
+.grand {
+  width: 78%;
+  max-width: 25rem;
+  transform: rotate(4deg);
+}
+
+.second {
+  position: absolute;
+  z-index: 2;
+  right: 4%;
+  bottom: 4%;
+  width: 48%;
+  max-width: 15rem;
+  transform: rotate(-6deg);
+}
+
+.canette,
+.cerises {
+  position: absolute;
+  z-index: 3;
+  height: auto;
+}
+
+.canette {
+  top: 52%;
+  right: -1%;
+  width: clamp(3.75rem, 13%, 6rem);
+  transform: rotate(8deg);
+}
+
+.cerises {
+  top: 16%;
+  left: 12%;
+  width: clamp(4.75rem, 17%, 7.5rem);
+  transform: rotate(-12deg);
+}
+
+.texte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.insecable {
+  white-space: nowrap;
+}
+
+.texte > :first-child {
+  margin-bottom: 1rem;
+}
+
+.texte > p:not(:first-child) {
+  max-width: 36ch;
+}
+
+.texte > :last-child {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 1000px) {
+  .appel {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 2.75rem;
+    padding-block: clamp(7rem, 18vw, 10rem);
+  }
+
+  .photos {
+    width: min(24rem, 78vw);
+  }
+
+  .grand {
+    width: 76%;
+    max-width: 18rem;
+  }
+
+  .second {
+    width: 46%;
+    max-width: 11rem;
+  }
+
+  .canette {
+    width: clamp(3.25rem, 13%, 5rem);
+  }
+
+  .cerises {
+    width: clamp(4rem, 16%, 6rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .appel {
+    gap: 2.25rem;
+  }
+
+  .photos {
+    width: min(20rem, 74vw);
+  }
+
+  .grand {
+    max-width: 15.5rem;
+  }
+
+  .second {
+    max-width: 9.5rem;
+  }
+}

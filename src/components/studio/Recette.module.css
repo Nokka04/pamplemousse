@@ -1,0 +1,162 @@
+.recette {
+  padding: 0 var(--marge);
+  background: var(--brun);
+  color: var(--blanc);
+}
+
+.contenu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+.colonne {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  height: 100svh;
+}
+
+.colonne h2 {
+  max-width: 14ch;
+  margin: 2rem 0;
+}
+
+.etapes {
+  display: flex;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.etapes li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid rgb(255 253 248 / 0.25);
+  transition:
+    background 0.3s var(--courbe),
+    border-color 0.3s var(--courbe),
+    color 0.3s var(--courbe),
+    gap 0.3s var(--courbe);
+}
+
+.etapes li > :first-child {
+  width: 0;
+  opacity: 0;
+  transition: opacity 0.3s var(--courbe);
+}
+
+.etapes .active {
+  will-change: transform;
+  gap: 0.35rem;
+  width: auto;
+  padding: 0 0.85rem;
+  border-color: var(--corail);
+  background: var(--corail);
+  color: var(--brun);
+}
+
+.etapes .active > :first-child {
+  width: auto;
+  opacity: 1;
+}
+
+.cartes {
+  display: grid;
+  gap: 2rem;
+  justify-content: end;
+  padding: 8rem 0;
+}
+
+.carte {
+  width: clamp(18rem, 28vw, 26rem);
+  padding: 1rem;
+}
+
+.photo {
+  aspect-ratio: 1;
+}
+
+.texte {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 0.5rem 0.25rem 0.75rem;
+}
+
+.texte h3 {
+  max-width: 16ch;
+}
+
+@media (max-width: 1100px) {
+  .recette {
+    padding-block: clamp(6.5rem, 14vw, 9rem);
+  }
+
+  .contenu {
+    grid-template-columns: 1fr;
+    gap: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .colonne {
+    position: static;
+    height: auto;
+  }
+
+  .colonne h2 {
+    max-width: none;
+    margin-bottom: 0;
+  }
+
+  .etapes {
+    display: none;
+  }
+
+  .cartes {
+    gap: clamp(1.25rem, 3vw, 2rem);
+    justify-content: center;
+    padding: 0;
+  }
+
+  .carte {
+    width: 100%;
+    max-width: 26rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .recette {
+    padding-block: clamp(7rem, 18vw, 9.5rem);
+  }
+
+  .contenu {
+    gap: 1.5rem;
+  }
+
+  .carte {
+    max-width: none;
+    padding: 0.85rem;
+  }
+
+  .texte {
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.35rem 0.1rem 0.5rem;
+  }
+
+  .texte h3 {
+    max-width: none;
+  }
+
+  .texte p {
+    font-size: 1.05rem;
+  }
+}

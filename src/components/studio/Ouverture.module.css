@@ -1,0 +1,32 @@
+.ouverture {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  height: 100svh;
+  padding: 0 var(--marge);
+  overflow: hidden;
+  background: var(--rose);
+  text-align: center;
+}
+
+.ouverture h1 {
+  max-width: 14ch;
+}
+
+.traine {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+}
+
+.traine img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 7rem;
+  height: auto;
+}

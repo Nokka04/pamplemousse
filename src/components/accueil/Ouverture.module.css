@@ -1,0 +1,115 @@
+.ouverture {
+  --largeur: min(20vw, 250px, 33.6svh);
+  --corps: clamp(4rem, 10vw, 10rem);
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--creme);
+}
+
+.bande {
+  position: absolute;
+  top: calc(50% - var(--largeur) * 1.25 * 0.25 - var(--corps) * 0.6);
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.defilante {
+  display: flex;
+  width: max-content;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-size: var(--corps);
+}
+
+.defilante > span {
+  display: flex;
+}
+
+.tiret {
+  margin: 0 0.45em;
+}
+
+.rideau {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: var(--brun);
+  color: var(--blanc);
+  clip-path: inset(0);
+}
+
+.compteur {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  display: flex;
+  transform: translateX(-50%);
+  font: 400 1.5rem / 1.65rem "Strata", sans-serif;
+  letter-spacing: 0.015em;
+}
+
+.compteur > span {
+  height: 1.65rem;
+  overflow: hidden;
+}
+
+.compteur span span {
+  display: block;
+}
+
+.cadre {
+  position: absolute;
+  z-index: 4;
+  top: calc(50% - var(--largeur) * 1.25 * 0.75);
+  left: calc(50% - var(--largeur) / 2);
+  width: var(--largeur);
+  aspect-ratio: 4 / 5;
+}
+
+.cadre > div {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Avant la première image du préchargement : écran brun, photos fermées. */
+.attente .cadre > div {
+  clip-path: inset(50%);
+}
+
+.texte {
+  position: absolute;
+  top: calc(46% + min(10vw, 125px, 16.8svh) + 2rem);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: min(30%, 22rem);
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+@media (max-width: 1000px) {
+  .ouverture {
+    --largeur: min(38vw, 180px, 22.4svh);
+    --corps: clamp(3.25rem, 14vw, 5.5rem);
+  }
+
+  .texte {
+    top: calc(50% + min(19vw, 90px, 11.2svh) + 1.5rem);
+    width: 85%;
+  }
+}
+
+@media (max-width: 600px) {
+  .ouverture {
+    --largeur: min(34vw, 150px, 19.2svh);
+  }
+
+  .texte {
+    top: calc(50% + min(17vw, 75px, 9.6svh) + 1.5rem);
+  }
+}

@@ -1,0 +1,191 @@
+@font-face {
+  font-family: "Strata";
+  src: url("/fonts/strata/strata.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Inconsolata remise au gabarit voulu : capitales de 0,7 em, ligne de 0,75 + 0,25 em. */
+@font-face {
+  font-family: "Mono";
+  src: url("/fonts/inconsolata/inconsolata.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 50% 200%;
+  font-display: swap;
+  size-adjust: 112.9%;
+  ascent-override: 66.43%;
+  descent-override: 22.14%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --blanc: #fffdf8;
+  --creme: #fff4e3;
+  --jaune: #ffd27a;
+  --corail: #ff6b57;
+  --rose: #ffb0c0;
+  --vert: #2f7d4f;
+  --brun: #2b1512;
+  --voile: rgb(43 21 18 / 0.68);
+  --marge: 2.5rem;
+  --courbe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--creme);
+  color: var(--brun);
+  font-family: var(--courant), sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Sur petit écran, c'est un conteneur qui défile. */
+@media (max-width: 1000px), (pointer: coarse) {
+  body {
+    height: 100svh;
+    overflow: hidden;
+  }
+}
+
+::selection {
+  background: var(--brun);
+  color: var(--blanc);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+address {
+  font-style: normal;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+p {
+  font-size: 1.15rem;
+}
+
+/* Styles de texte */
+
+.titre {
+  font-family: "Strata", sans-serif;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.015em;
+  -webkit-text-stroke: 0.045em currentColor;
+  paint-order: stroke fill;
+}
+
+.t1 { font-size: clamp(4rem, 10vw, 10rem); }
+.t2 { font-size: clamp(3.5rem, 9vw, 9rem); }
+.t3 { font-size: clamp(3rem, 8vw, 8rem); }
+.t4 { font-size: clamp(2.5rem, 7vw, 7rem); }
+.t5 { font-size: clamp(2rem, 6vw, 6rem); }
+.t6 { font-size: clamp(1.25rem, 3vw, 2.5rem); }
+
+.etiquette {
+  font-family: "Strata", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 0.8;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.022em currentColor;
+  paint-order: stroke fill;
+}
+
+.mono {
+  font-family: "Mono", monospace;
+  font-size: 1rem;
+  font-weight: 420;
+  font-stretch: 82%;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.fonce {
+  -webkit-text-stroke: 0.5px currentColor;
+  paint-order: stroke fill;
+}
+
+@media (max-width: 1200px) {
+  .mono {
+    -webkit-text-stroke: 0.5px currentColor;
+    paint-order: stroke fill;
+  }
+}
+
+.petit {
+  font-size: 1rem;
+  font-weight: 450;
+}
+
+.moyen {
+  font-size: 1.25rem;
+}
+
+/* Textes et boutons qui attendent leur animation */
+
+[data-apparait] {
+  visibility: hidden;
+}
+
+/* Chaque morceau animé a son calque : le lissage ne change pas à l'arrivée. */
+
+.mot,
+.mot > *,
+.ligne,
+[data-apparait="bouton"] {
+  will-change: transform;
+}
+
+.lu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Pendant une transition entre pages */
+
+html.occupe,
+html.occupe * {
+  cursor: wait;
+}
+
+html.occupe body {
+  pointer-events: none;
+}

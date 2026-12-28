@@ -1,0 +1,99 @@
+.bouton {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.bloc {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 3rem;
+  padding: 0 1.5rem;
+  overflow: hidden;
+  color: var(--texte);
+  white-space: nowrap;
+  transition: color 0.3s var(--courbe);
+}
+
+.bloc::before,
+.bloc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transition: transform 0.35s var(--courbe);
+}
+
+.bloc::before {
+  background: var(--fond);
+}
+
+.bloc::after {
+  background: var(--fond-survol);
+  transform: translateY(101%);
+}
+
+.bloc > * {
+  position: relative;
+  z-index: 1;
+}
+
+.fleche {
+  justify-content: center;
+  width: 3rem;
+  padding: 0;
+}
+
+.fleche svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.clair {
+  --fond: var(--blanc);
+  --texte: var(--brun);
+  --fond-survol: var(--brun);
+  --texte-survol: var(--blanc);
+}
+
+.corail {
+  --fond: var(--corail);
+  --texte: var(--brun);
+  --fond-survol: var(--blanc);
+  --texte-survol: var(--brun);
+}
+
+.vert {
+  --fond: var(--vert);
+  --texte: var(--blanc);
+  --fond-survol: var(--brun);
+  --texte-survol: var(--blanc);
+}
+
+.brun {
+  --fond: var(--brun);
+  --texte: var(--blanc);
+  --fond-survol: var(--corail);
+  --texte-survol: var(--brun);
+}
+
+.vers-jaune {
+  --fond-survol: var(--jaune);
+}
+
+.vers-blanc {
+  --fond-survol: var(--blanc);
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1200px) {
+  .bouton:is(:hover, [data-survol]) .bloc {
+    color: var(--texte-survol);
+  }
+
+  .bouton:is(:hover, [data-survol]) .bloc::before {
+    transform: scale(0.9);
+  }
+
+  .bouton:is(:hover, [data-survol]) .bloc::after {
+    transform: none;
+  }
+}

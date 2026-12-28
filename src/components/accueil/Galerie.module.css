@@ -1,0 +1,38 @@
+.galerie {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--brun);
+  color: var(--blanc);
+}
+
+.grille {
+  position: absolute;
+  top: calc(-100svh - 1rem);
+  left: calc(-100vw - 1rem);
+  display: grid;
+  grid: repeat(3, 100svh) / auto-flow 100vw;
+  gap: 1rem;
+  width: calc(300vw + 2rem);
+}
+
+.grille > div {
+  overflow: hidden;
+}
+
+.voile {
+  position: absolute;
+  inset: 0;
+  background: var(--brun);
+  opacity: 0;
+}
+
+.titre {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(90vw, 42rem);
+  transform: translate(-50%, -50%);
+  font-size: clamp(2.75rem, 1.2rem + 5.5vw, 6rem);
+  text-align: center;
+}
